@@ -45,7 +45,7 @@
     </div>
 
     <audio id="player" controls preload="none">
-      <source src="https://51.255.235.165:6761/stream" type="audio/mpeg">
+      <source src="https://eu8.fastcast4u.com/proxy/totobricolo/stream" type="audio/mpeg">
       Votre navigateur ne supporte pas la lecture audio HTML5.
     </audio>
 
@@ -58,23 +58,29 @@
     const player = document.getElementById('player');
     const statusEl = document.getElementById('status');
     const reloadBtn = document.getElementById('reloadBtn');
-    const streamUrl = 'http://51.255.235.165:6761/stream';
+    const streamUrl = 'https://eu8.fastcast4u.com/proxy/totobricolo/stream';
 
-    reloadBtn.addEventListener('click', () => {
+    function loadStream(autoPlay = false) {
       player.src = `${streamUrl}?t=${Date.now()}`;
       player.load();
-      player.play().catch(() => {});
+      if (autoPlay) {
+        player.play().catch(() => {});
+      }
+    }
+
+    reloadBtn.addEventListener('click', () => {
+      statusEl.textContent = 'Reconnexion au proxy HTTPS...';
+      loadStream(true);
     });
 
     player.addEventListener('playing', () => {
-      statusEl.textContent = 'En lecture (HTTP direct).';
+      statusEl.textContent = 'En lecture (HTTPS proxy).';
     });
 
     player.addEventListener('error', () => {
       const err = player.error ? player.error.code : 'inconnu';
       statusEl.textContent =
-        `Échec (code ${err}). Si la page est en HTTPS, Chrome bloque le flux HTTP (Mixed Content). ` +
-        `Ouvre le fichier en local (file://) ou via un proxy HTTPS.`;
+        `Échec de lecture (code ${err}) sur le proxy HTTPS. Clique sur « Recharger le flux » ou vérifie F12 → Console.`;
     });
   </script>
 </body>
